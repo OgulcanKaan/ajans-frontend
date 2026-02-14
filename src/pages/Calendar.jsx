@@ -8,6 +8,9 @@ const Calendar = () => {
     const [customers, setCustomers] = useState([]);
     const navigate = useNavigate();
 
+    // 🔗 API ana adresini buraya tanımladık
+    const API_BASE_URL = "https://social-media-backend-gc8h.onrender.com/api";
+
     const [newContent, setNewContent] = useState({
         customer_id: '',
         platform: 'Instagram',
@@ -20,10 +23,10 @@ const Calendar = () => {
         const token = localStorage.getItem('token');
         try {
             const [contentRes, customerRes] = await Promise.all([
-                axios.get('http://localhost:5000/api/content-plans', { 
+                axios.get(`${API_BASE_URL}/content-plans`, { 
                     headers: { Authorization: `Bearer ${token}` } 
                 }),
-                axios.get('http://localhost:5000/api/customers', { 
+                axios.get(`${API_BASE_URL}/customers`, { 
                     headers: { Authorization: `Bearer ${token}` } 
                 })
             ]);
@@ -36,7 +39,6 @@ const Calendar = () => {
 
     useEffect(() => { fetchData(); }, []);
 
-    // Platformlara göre özel renkli rozetler (UI/UX Dokunuşu)
     const getPlatformBadge = (platform) => {
         const styles = {
             Instagram: "bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 text-white",
@@ -57,7 +59,7 @@ const Calendar = () => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/api/content-plans', newContent, {
+            await axios.post(`${API_BASE_URL}/content-plans`, newContent, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setIsModalOpen(false);
@@ -70,7 +72,6 @@ const Calendar = () => {
 
     return (
         <div className="flex min-h-screen bg-slate-50 font-sans">
-            {/* Sidebar */}
             <aside className="w-64 bg-slate-900 text-white flex flex-col shrink-0 sticky top-0 h-screen">
                 <div className="p-6 text-2xl font-bold border-b border-slate-800 tracking-tight text-center">AJANS CRM</div>
                 <nav className="flex-1 p-4 space-y-2">
@@ -80,7 +81,6 @@ const Calendar = () => {
                 </nav>
             </aside>
 
-            {/* Ana İçerik */}
             <main className="flex-1 p-10">
                 <header className="flex justify-between items-center mb-12">
                     <div>
@@ -127,7 +127,6 @@ const Calendar = () => {
                 </div>
             </main>
 
-            {/* Ekleme Modalı */}
             {isModalOpen && (
                 <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4 z-50">
                     <div className="bg-white rounded-[40px] p-10 w-full max-w-lg shadow-2xl border border-white/20">
